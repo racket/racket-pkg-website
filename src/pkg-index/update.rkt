@@ -195,7 +195,9 @@
                           [(eq? license missing) #f]
                           [else (format "~s" license)])))
    (define* i (hash-set i 'implies (guard implies
-                                          (lambda (v) (or (string? v) (eq? v 'core)))
+                                          (lambda (l)
+                                            (and (list? l)
+                                                 (andmap (lambda (v) (or (string? v) (eq? v 'core))) l)))
                                           empty)))
    ;; avoid conflation of symbols and strings in JSON
    (define* i (hash-set i 'collection (if (eq? collection 'multi) (list 'multi) collection)))
