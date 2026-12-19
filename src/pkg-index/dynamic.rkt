@@ -268,6 +268,10 @@
                                                   (hasheq 'source (cadr v) 'checksum ""))))
                   h))
            (h (hash-set h 'name new-name))
+           ;; make the update re-read content, even if the checksum stays the same
+           (h (if (equal? source (hash-ref h 'source #f))
+                  h
+                  (hash-remove (hash-remove h 'modules) 'readme-url)))
            (h (hash-set h 'source source))
            (h (hash-set h 'description description))
            (h (if (hash-has-key? h 'date-added) h
