@@ -182,7 +182,7 @@
               (get-info 'umbrella (λ () #f))
               (get-info 'language-families (λ () #f))
               (get-info 'build-platforms (λ () #f)))
-        (list empty empty missing empty #f)))))
+        (list empty empty missing empty #f #f #f #f)))))
 
   (define (guard v pred alt-v) (if (pred v) v alt-v))
 
